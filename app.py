@@ -111,33 +111,232 @@ def home():
             reply = random.choice(random_replies)
 
         return f"""
-        <html>
-        <head>
-            <title>Basic AI Chatbot</title>
-        </head>
-        <body style="font-family:Arial; text-align:center; margin-top:50px;">
-            <h2>🤖 Basic AI Chatbot</h2>
-            <p><b>You:</b> {msg}</p>
-            <p><b>Bot:</b> {reply}</p>
-            <br>
-            <a href="/">⬅ Back</a>
-        </body>
-        </html>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Basic AI Chatbot</title>
+
+    <style>
+
+        body {{
+            margin:0;
+            font-family:Arial, sans-serif;
+            background:#e9eef5;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }}
+
+        .chat {{
+            width:420px;
+            background:white;
+            border-radius:15px;
+            box-shadow:0 0 20px rgba(0,0,0,.2);
+            overflow:hidden;
+        }}
+
+        .header {{
+            background:#0078ff;
+            color:white;
+            padding:18px;
+            font-size:22px;
+            text-align:center;
+            font-weight:bold;
+        }}
+
+        .messages {{
+            padding:20px;
+            min-height:220px;
+        }}
+
+        .user {{
+            background:#DCF8C6;
+            padding:12px;
+            border-radius:10px;
+            margin-bottom:12px;
+        }}
+
+        .bot {{
+            background:#F1F1F1;
+            padding:12px;
+            border-radius:10px;
+        }}
+
+        .bottom {{
+            padding:15px;
+            border-top:1px solid #ddd;
+        }}
+
+        input {{
+            width:75%;
+            padding:12px;
+            border-radius:25px;
+            border:1px solid #ccc;
+            outline:none;
+        }}
+
+        button {{
+            padding:12px 18px;
+            background:#0078ff;
+            color:white;
+            border:none;
+            border-radius:25px;
+            cursor:pointer;
+            font-weight:bold;
+        }}
+
+        button:hover {{
+            background:#005ed1;
+        }}
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="chat">
+
+<div class="header">
+🤖 AI Chatbot
+</div>
+
+<div class="messages">
+
+<div class="user">
+<b>👤 You:</b><br>
+{msg}
+</div>
+
+<div class="bot">
+<b>🤖 Bot:</b><br>
+{reply}
+</div>
+
+</div>
+
+<div class="bottom">
+
+<form method="POST">
+
+<input
+type="text"
+name="msg"
+placeholder="Type your message..."
+required
+autocomplete="off">
+
+<button>
+➤ Send
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+</html>
         """
 
     return """
-    <html>
-    <head>
-        <title>Basic AI Chatbot</title>
-    </head>
-    <body style="font-family:Arial; text-align:center; margin-top:50px;">
-        <h2>🤖 Basic AI Chatbot</h2>
-        <form method="POST">
-            <input type="text" name="msg" placeholder="Ask me anything..." style="padding:8px;width:250px;">
-            <button type="submit" style="padding:8px;">Send</button>
-        </form>
-    </body>
-    </html>
+    <!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Basic AI Chatbot</title>
+
+<style>
+
+body{
+margin:0;
+background:#e9eef5;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+font-family:Arial;
+}
+
+.chat{
+width:420px;
+background:white;
+border-radius:15px;
+box-shadow:0 0 20px rgba(0,0,0,.2);
+overflow:hidden;
+}
+
+.header{
+background:#0078ff;
+color:white;
+padding:18px;
+font-size:22px;
+font-weight:bold;
+text-align:center;
+}
+
+.bottom{
+padding:20px;
+}
+
+input{
+width:75%;
+padding:12px;
+border-radius:25px;
+border:1px solid #ccc;
+}
+
+button{
+padding:12px 18px;
+border:none;
+background:#0078ff;
+color:white;
+border-radius:25px;
+cursor:pointer;
+}
+
+button:hover{
+background:#005ed1;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="chat">
+
+<div class="header">
+🤖 AI Chatbot
+</div>
+
+<div class="bottom">
+
+<form method="POST">
+
+<input
+type="text"
+name="msg"
+placeholder="Ask me anything..."
+required>
+
+<button>
+➤ Send
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
     """
 
 app.run(host="0.0.0.0", port=5000)
