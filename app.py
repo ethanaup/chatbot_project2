@@ -1,40 +1,143 @@
 from flask import Flask, request
+from datetime import datetime
+import random
 
 app = Flask(__name__)
 
 @app.route("/", methods=["GET", "POST"])
 def home():
     if request.method == "POST":
-        msg = request.form["msg"].lower()
+        msg = request.form["msg"].lower().strip()
 
-        if "hi" in msg or "hello" in msg:
-            reply = "Hello! How are you?"
-        elif "how are you" in msg:
-            reply = "I'm fine. Thanks for asking!"
-        elif "name" in msg:
-            reply = "My name is Basic AI Chatbot."
-        elif "bye" in msg:
-            reply = "Goodbye! Have a nice day."
-        elif "thanks" in msg:
-            reply = "You're welcome!"
-        elif "help" in msg:
-            reply = "You can say Hi, Hello, Name, Thanks or Bye."
+        responses = {
+            # Greetings
+            "hi": "Hello! 👋",
+            "hello": "Hi! Nice to meet you.",
+            "hey": "Hey! How can I help you?",
+            "good morning": "Good Morning! ☀️",
+            "good afternoon": "Good Afternoon!",
+            "good evening": "Good Evening!",
+            "good night": "Good Night! 🌙",
+
+            # Basic Questions
+            "how are you": "I'm fine. Thanks for asking!",
+            "what is your name": "My name is Basic AI Chatbot.",
+            "your name": "I'm Basic AI Chatbot.",
+            "name": "I'm Basic AI Chatbot.",
+            "who are you": "I'm a chatbot created using Python and Flask.",
+            "who made you": "I was created using Python and Flask.",
+            "creator": "I was created using Python and Flask.",
+            "bye": "Goodbye! Have a nice day. 👋",
+            "thanks": "You're welcome!",
+            "thank you": "My pleasure!",
+            "help": "Ask me about AI, Python, Flask, date, time, jokes and more.",
+
+            # Technology
+            "python": "Python is a powerful programming language.",
+            "flask": "Flask is a lightweight Python web framework.",
+            "ai": "AI stands for Artificial Intelligence.",
+            "chatbot": "A chatbot is software that talks with users.",
+            "github": "GitHub is used to host source code.",
+            "html": "HTML is used to create web pages.",
+            "css": "CSS is used for styling web pages.",
+            "javascript": "JavaScript makes websites interactive.",
+
+            # Education
+            "college": "Hope your project gets full marks! 😊",
+            "project": "This is a simple chatbot project built using Flask.",
+            "teacher": "Teachers help us learn new things.",
+            "exam": "Best of luck for your exams!",
+
+            # GK
+            "capital of india": "New Delhi is the capital of India.",
+            "capital of uttar pradesh": "Lucknow is the capital of Uttar Pradesh.",
+            "india": "India is a beautiful country.",
+            "taj mahal": "The Taj Mahal is located in Agra.",
+            "prime minister": "The Prime Minister of India is the head of the government.",
+
+            # Maths
+            "2+2": "2 + 2 = 4",
+            "5+5": "5 + 5 = 10",
+            "10*10": "10 × 10 = 100",
+
+            # Fun
+            "love": "Love makes life beautiful ❤️",
+            "your favourite language": "Python is my favourite language! 🐍"
+        }
+
+        if msg in responses:
+            reply = responses[msg]
+
+        elif "time" in msg:
+            reply = "Current Time: " + datetime.now().strftime("%I:%M %p")
+
+        elif "date" in msg:
+            reply = "Today's Date: " + datetime.now().strftime("%d-%m-%Y")
+
+        elif "day" in msg:
+            reply = "Today is " + datetime.now().strftime("%A")
+
+        elif "weather" in msg:
+            reply = "Sorry, I can't check live weather."
+
+        elif "age" in msg:
+            reply = "I'm just a computer program, so I don't have an age."
+
+        elif "joke" in msg:
+            jokes = [
+                "Why do programmers love Python? Because it's easy to read! 😂",
+                "Why was the computer cold? It forgot to close Windows. 😄",
+                "Debugging is like being the detective and the criminal at the same time. 😆"
+            ]
+            reply = random.choice(jokes)
+
+        elif "motivate" in msg:
+            quotes = [
+                "Believe in yourself!",
+                "Success comes from hard work.",
+                "Never stop learning.",
+                "Every expert was once a beginner."
+            ]
+            reply = random.choice(quotes)
+
         else:
-            reply = "Sorry, I don't understand that yet."
+            random_replies = [
+                "Interesting question!",
+                "Sorry, I don't know the answer yet.",
+                "Can you ask something else?",
+                "I'm still learning.",
+                "Please try another question."
+            ]
+            reply = random.choice(random_replies)
 
         return f"""
-        <h2>Basic AI Chatbot</h2>
-        <p><b>You:</b> {msg}</p>
-        <p><b>Bot:</b> {reply}</p>
-        <a href="/">Back</a>
+        <html>
+        <head>
+            <title>Basic AI Chatbot</title>
+        </head>
+        <body style="font-family:Arial; text-align:center; margin-top:50px;">
+            <h2>🤖 Basic AI Chatbot</h2>
+            <p><b>You:</b> {msg}</p>
+            <p><b>Bot:</b> {reply}</p>
+            <br>
+            <a href="/">⬅ Back</a>
+        </body>
+        </html>
         """
 
     return """
-    <h2>Basic AI Chatbot</h2>
-    <form method="POST">
-        <input type="text" name="msg" placeholder="Type a message">
-        <button type="submit">Send</button>
-    </form>
+    <html>
+    <head>
+        <title>Basic AI Chatbot</title>
+    </head>
+    <body style="font-family:Arial; text-align:center; margin-top:50px;">
+        <h2>🤖 Basic AI Chatbot</h2>
+        <form method="POST">
+            <input type="text" name="msg" placeholder="Ask me anything..." style="padding:8px;width:250px;">
+            <button type="submit" style="padding:8px;">Send</button>
+        </form>
+    </body>
+    </html>
     """
 
 app.run(host="0.0.0.0", port=5000)
